@@ -23,38 +23,28 @@ acc_client = ACCClient(get_access_token)
 
 ### Using with 2-Legged Authentication
 
-For server-to-server communication using client credentials (2-legged OAuth):
+For server-to-server communication using client credentials (2-legged OAuth), use the companion [`adsk-platform-authentication`](https://pypi.org/project/adsk-platform-authentication/) package:
+
+```bash
+pip install adsk-platform-authentication
+```
 
 ```python
-import httpx
+import os
+from autodesk_authentication import AuthenticationClient
 from autodesk_acc import ACCClient
 
-# Your APS app credentials (load from environment variables)
-import os
 client_id = os.environ["APS_CLIENT_ID"]
 client_secret = os.environ["APS_CLIENT_SECRET"]
 
-# Simple token cache
-_token_cache: dict[str, str] = {}
+auth_client = AuthenticationClient()
+token = await auth_client.helper.get_two_legged_token(
+    client_id,
+    client_secret,
+    scopes=["data:read", "data:write", "account:read"],
+)
 
-async def get_access_token() -> str:
-    if "token" not in _token_cache:
-        async with httpx.AsyncClient() as client:
-            response = await client.post(
-                "https://developer.api.autodesk.com/authentication/v2/token",
-                data={
-                    "grant_type": "client_credentials",
-                    "client_id": client_id,
-                    "client_secret": client_secret,
-                    "scope": "data:read data:write account:read",
-                },
-            )
-            response.raise_for_status()
-            _token_cache["token"] = response.json()["access_token"]
-    return _token_cache["token"]
-
-# Initialize the ACC client with token provider
-acc_client = ACCClient(get_access_token)
+acc_client = ACCClient(lambda: token.access_token)
 ```
 
 ## Usage Examples
