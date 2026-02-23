@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adsk-platform-acc"
+version = "0.1.0"
+description = "Autodesk Platform: ACC (Autodesk Construction Cloud) SDK for Python"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "duszykf" },
+]
+keywords = [
+    "autodesk",
+    "acc",
+    "construction-cloud",
+    "aps",
+    "bim360",
+    "kiota",
+    "sdk",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "adsk-platform-httpclient>=0.1.0,<1.0.0",
+    "microsoft-kiota-abstractions>=1.9.0,<2.0.0",
+    "microsoft-kiota-http>=1.9.0,<2.0.0",
+    "microsoft-kiota-serialization-json>=1.9.0,<2.0.0",
+    "microsoft-kiota-serialization-text>=1.9.0,<2.0.0",
+    "microsoft-kiota-serialization-form>=1.9.0,<2.0.0",
+    "microsoft-kiota-serialization-multipart>=1.9.0,<2.0.0",
+    "httpx>=0.27.0,<1.0.0",
+]
+
+[project.urls]
+Documentation = "https://aps.autodesk.com/developer/overview/autodesk-construction-cloud"
+Repository = "https://github.com/adsk-duszykf/Adsk.Platform.Toolkit.Python"
+Issues = "https://github.com/adsk-duszykf/Adsk.Platform.Toolkit.Python/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"autodesk_acc.generated_code" = ["kiota-lock.json"]

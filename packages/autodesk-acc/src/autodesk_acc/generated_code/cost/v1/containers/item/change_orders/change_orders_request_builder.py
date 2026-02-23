@@ -1,0 +1,90 @@
+from __future__ import annotations
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from kiota_abstractions.base_request_builder import BaseRequestBuilder
+from kiota_abstractions.base_request_configuration import RequestConfiguration
+from kiota_abstractions.default_query_parameters import QueryParameters
+from kiota_abstractions.get_path_parameters import get_path_parameters
+from kiota_abstractions.method import Method
+from kiota_abstractions.request_adapter import RequestAdapter
+from kiota_abstractions.request_information import RequestInformation
+from kiota_abstractions.request_option import RequestOption
+from kiota_abstractions.serialization import Parsable, ParsableFactory
+from typing import Any, Optional, TYPE_CHECKING, Union
+from warnings import warn
+
+if TYPE_CHECKING:
+    from .change_orders_get_response import ChangeOrdersGetResponse
+    from .item.with_change_order_item_request_builder import WithChangeOrderItemRequestBuilder
+
+class ChangeOrdersRequestBuilder(BaseRequestBuilder):
+    """
+    Builds and executes requests for operations under /cost/v1/containers/{containerId}/change-orders
+    """
+    def __init__(self,request_adapter: RequestAdapter, path_parameters: Union[str, dict[str, Any]]) -> None:
+        """
+        Instantiates a new ChangeOrdersRequestBuilder and sets the default values.
+        param path_parameters: The raw url or the url-template parameters for the request.
+        param request_adapter: The request adapter to use to execute the requests.
+        Returns: None
+        """
+        super().__init__(request_adapter, "{+baseurl}/cost/v1/containers/{containerId}/change-orders", path_parameters)
+    
+    def by_change_order(self,change_order: str) -> WithChangeOrderItemRequestBuilder:
+        """
+        Gets an item from the Autodesk.ACC.cost.v1.containers.item.changeOrders.item collection
+        param change_order: The change order type. Possible values: ``pco``, ``rfq``, ``rco``, ``oco``, ``sco``.
+        Returns: WithChangeOrderItemRequestBuilder
+        """
+        if change_order is None:
+            raise TypeError("change_order cannot be null.")
+        from .item.with_change_order_item_request_builder import WithChangeOrderItemRequestBuilder
+
+        url_tpl_params = get_path_parameters(self.path_parameters)
+        url_tpl_params["changeOrder"] = change_order
+        return WithChangeOrderItemRequestBuilder(self.request_adapter, url_tpl_params)
+    
+    async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[ChangeOrdersGetResponse]:
+        """
+        Note that requests for change order (RCO) may be referred to as ``change order requests`` (COR) in some Construction Cloud contexts. These two terms are interchangeable.
+        param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
+        Returns: Optional[ChangeOrdersGetResponse]
+        """
+        request_info = self.to_get_request_information(
+            request_configuration
+        )
+        if not self.request_adapter:
+            raise Exception("Http core is null") 
+        from .change_orders_get_response import ChangeOrdersGetResponse
+
+        return await self.request_adapter.send_async(request_info, ChangeOrdersGetResponse, None)
+    
+    def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+        """
+        Note that requests for change order (RCO) may be referred to as ``change order requests`` (COR) in some Construction Cloud contexts. These two terms are interchangeable.
+        param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
+        Returns: RequestInformation
+        """
+        request_info = RequestInformation(Method.GET, self.url_template, self.path_parameters)
+        request_info.configure(request_configuration)
+        request_info.headers.try_add("Accept", "application/json")
+        return request_info
+    
+    def with_url(self,raw_url: str) -> ChangeOrdersRequestBuilder:
+        """
+        Returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
+        param raw_url: The raw URL to use for the request builder.
+        Returns: ChangeOrdersRequestBuilder
+        """
+        if raw_url is None:
+            raise TypeError("raw_url cannot be null.")
+        return ChangeOrdersRequestBuilder(self.request_adapter, raw_url)
+    
+    @dataclass
+    class ChangeOrdersRequestBuilderGetRequestConfiguration(RequestConfiguration[QueryParameters]):
+        """
+        Configuration for the request such as headers, query parameters, and middleware options.
+        """
+        warn("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.", DeprecationWarning)
+    
+

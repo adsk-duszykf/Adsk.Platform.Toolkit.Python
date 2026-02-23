@@ -1,0 +1,55 @@
+from __future__ import annotations
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
+from typing import Any, Optional, TYPE_CHECKING, Union
+
+@dataclass
+class AuthToken(Parsable):
+    # The access_token property
+    access_token: Optional[str] = None
+    # The expires_in property
+    expires_in: Optional[int] = None
+    # The id_token property
+    id_token: Optional[str] = None
+    # The refresh_token property
+    refresh_token: Optional[str] = None
+    
+    @staticmethod
+    def create_from_discriminator_value(parse_node: ParseNode) -> AuthToken:
+        """
+        Creates a new instance of the appropriate class based on discriminator value
+        param parse_node: The parse node to use to read the discriminator value and create the object
+        Returns: AuthToken
+        """
+        if parse_node is None:
+            raise TypeError("parse_node cannot be null.")
+        return AuthToken()
+    
+    def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
+        """
+        The deserialization information for the current model
+        Returns: dict[str, Callable[[ParseNode], None]]
+        """
+        fields: dict[str, Callable[[Any], None]] = {
+            "access_token": lambda n : setattr(self, 'access_token', n.get_str_value()),
+            "expires_in": lambda n : setattr(self, 'expires_in', n.get_int_value()),
+            "id_token": lambda n : setattr(self, 'id_token', n.get_str_value()),
+            "refresh_token": lambda n : setattr(self, 'refresh_token', n.get_str_value()),
+        }
+        return fields
+    
+    def serialize(self,writer: SerializationWriter) -> None:
+        """
+        Serializes information the current object
+        param writer: Serialization writer to use to serialize this model
+        Returns: None
+        """
+        if writer is None:
+            raise TypeError("writer cannot be null.")
+        writer.write_str_value("access_token", self.access_token)
+        writer.write_int_value("expires_in", self.expires_in)
+        writer.write_str_value("id_token", self.id_token)
+        writer.write_str_value("refresh_token", self.refresh_token)
+    
+

@@ -1,0 +1,60 @@
+name: Publish Python Packages to PyPI
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build_and_publish:
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write # Required for trusted publishing (OIDC)
+      contents: read
+
+    strategy:
+      matrix:
+        package:
+          - name: adsk-platform-httpclient
+            path: packages/autodesk-common-httpclient
+            environment: pypi-httpclient
+          - name: adsk-platform-authentication
+            path: packages/autodesk-authentication
+            environment: pypi-authentication
+          - name: adsk-platform-acc
+            path: packages/autodesk-acc
+            environment: pypi-acc
+
+    environment: ${{ matrix.package.environment }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: pip install build twine
+
+      - name: Get Version
+        id: get_version
+        run: |
+          VERSION="${GITHUB_REF#refs/tags/v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Update package version
+        working-directory: ${{ matrix.package.path }}
+        run: |
+          sed -i "s/^version = .*/version = \"${{ steps.get_version.outputs.version }}\"/" pyproject.toml
+
+      - name: Build package
+        working-directory: ${{ matrix.package.path }}
+        run: python -m build
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: ${{ matrix.package.path }}/dist/

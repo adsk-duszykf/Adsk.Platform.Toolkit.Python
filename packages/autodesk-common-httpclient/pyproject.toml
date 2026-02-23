@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adsk-platform-httpclient"
+version = "0.1.0"
+description = "Autodesk Platform Services: shared HTTP client and authentication utilities for Kiota-based SDKs"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "duszykf" },
+]
+keywords = [
+    "autodesk",
+    "aps",
+    "kiota",
+    "sdk",
+    "httpclient",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "microsoft-kiota-abstractions>=1.9.0,<2.0.0",
+    "microsoft-kiota-http>=1.9.0,<2.0.0",
+    "httpx>=0.27.0,<1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Autodesk/APS-SDK-Kiota"
+Repository = "https://github.com/Autodesk/APS-SDK-Kiota"
+Issues = "https://github.com/Autodesk/APS-SDK-Kiota/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

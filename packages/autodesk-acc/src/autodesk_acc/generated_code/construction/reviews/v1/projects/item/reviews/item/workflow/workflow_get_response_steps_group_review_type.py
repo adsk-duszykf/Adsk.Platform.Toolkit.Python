@@ -1,0 +1,8 @@
+from enum import Enum
+
+class WorkflowGetResponse_steps_groupReview_type(str, Enum):
+    MoreOptions = "More options",
+    ALL = "ALL",
+    MINIMUM = "MINIMUM",
+    Min = "min",
+
